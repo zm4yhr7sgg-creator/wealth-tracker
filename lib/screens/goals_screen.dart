@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/animated_card_entrance.dart';
 
 class GoalsScreen extends StatelessWidget {
   const GoalsScreen({super.key});
@@ -35,84 +36,86 @@ class GoalsScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  Card(
-                    color: AppColors.cardBlue,
-                    elevation: 6,
-                    shadowColor: Colors.black38,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 22,
+                  AnimatedCardEntrance(
+                    child: Card(
+                      color: AppColors.cardBlue,
+                      elevation: 6,
+                      shadowColor: Colors.black38,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(22),
                       ),
-                      child: Column(
-                        children: [
-                          const GoalDetail(
-                            label: 'Goal Name',
-                            value: 'Millionaire by Age 45',
-                          ),
-                          const SizedBox(height: 18),
-                          const GoalDetail(
-                            label: 'Target Amount',
-                            value: '\$1,000,000',
-                          ),
-                          const SizedBox(height: 18),
-                          const GoalDetail(
-                            label: 'Current Progress',
-                            value: '\$25,000',
-                          ),
-                          const SizedBox(height: 18),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: const LinearProgressIndicator(
-                              value: 0.025,
-                              minHeight: 12,
-                              backgroundColor: AppColors.progressTrackBlue,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                AppColors.accentYellow,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 22,
+                          vertical: 24,
+                        ),
+                        child: Column(
+                          children: [
+                            const GoalDetail(
+                              label: 'Goal Name',
+                              value: 'Millionaire by Age 45',
+                            ),
+                            const SizedBox(height: 20),
+                            const GoalDetail(
+                              label: 'Target Amount',
+                              value: '\$1,000,000',
+                            ),
+                            const SizedBox(height: 20),
+                            const GoalDetail(
+                              label: 'Current Progress',
+                              value: '\$25,000',
+                            ),
+                            const SizedBox(height: 20),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: const LinearProgressIndicator(
+                                value: 0.025,
+                                minHeight: 14,
+                                backgroundColor: AppColors.progressTrackBlue,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.accentYellow,
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            '2.5% complete',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 18),
-                          const GoalDetail(
-                            label: 'Projected Completion Date',
-                            value: 'Age 45',
-                          ),
-                          const SizedBox(height: 22),
-                          ElevatedButton(
-                            onPressed: () {},
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.accentYellow,
-                              foregroundColor: AppColors.cardBlue,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 28,
-                                vertical: 14,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                            ),
-                            child: const Text(
-                              'Edit Goal',
+                            const SizedBox(height: 10),
+                            const Text(
+                              '2.5% complete',
+                              textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 20),
+                            const GoalDetail(
+                              label: 'Projected Completion Date',
+                              value: 'Age 45',
+                            ),
+                            const SizedBox(height: 24),
+                            ElevatedButton(
+                              onPressed: () {},
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.accentYellow,
+                                foregroundColor: AppColors.cardBlue,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 30,
+                                  vertical: 15,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(22),
+                                ),
+                              ),
+                              child: const Text(
+                                'Edit Goal',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

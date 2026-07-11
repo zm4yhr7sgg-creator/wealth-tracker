@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/info_card.dart';
+import '../widgets/goal_card.dart';
+import '../widgets/millionaire_age_card.dart';
+import '../widgets/net_worth_card.dart';
+import '../widgets/progress_card.dart';
+import '../widgets/wealth_score_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -25,62 +29,15 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const InfoCard(
-                  title: 'Wealth Score',
-                  value: '85',
-                ),
-                const SizedBox(height: 18),
-                const InfoCard(
-                  title: 'Net Worth',
-                  value: '\$25,000',
-                ),
-                const SizedBox(height: 18),
-                const InfoCard(
-                  title: 'Financial Freedom Progress',
-                  value: '15%',
-                ),
-                const SizedBox(height: 18),
-                const Text(
-                  'Next Goal',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.accentYellow,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  '\$27,000',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.accentYellow,
-                    fontSize: 34,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Center(
-                  child: SizedBox(
-                    width: 180,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: const LinearProgressIndicator(
-                        value: 0.93,
-                        minHeight: 12,
-                        backgroundColor: AppColors.progressTrackBlue,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          AppColors.accentYellow,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 28),
-                const InfoCard(
-                  title: 'Projected Millionaire Age',
-                  value: '45',
-                ),
+                const WealthScoreCard(),
+                const SizedBox(height: 20),
+                const NetWorthCard(),
+                const SizedBox(height: 20),
+                const ProgressCard(),
+                const SizedBox(height: 24),
+                const GoalCard(),
+                const SizedBox(height: 30),
+                const MillionaireAgeCard(),
               ],
             ),
           ),
