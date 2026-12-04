@@ -1,28 +1,41 @@
 import 'package:flutter/material.dart';
 
+import '../models/net_worth_state.dart';
 import '../services/calculations.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_card_entrance.dart';
 import '../widgets/info_card.dart';
 
 class WhatIfScreen extends StatefulWidget {
-  const WhatIfScreen({super.key});
+  final NetWorthState state;
+
+  const WhatIfScreen({super.key, required this.state});
 
   @override
   State<WhatIfScreen> createState() => _WhatIfScreenState();
 }
 
 class _WhatIfScreenState extends State<WhatIfScreen> {
-  final TextEditingController currentAgeController =
-      TextEditingController(text: '25');
-  final TextEditingController currentInvestmentsController =
-      TextEditingController(text: '25000');
-  final TextEditingController monthlyContributionController =
-      TextEditingController(text: '500');
-  final TextEditingController expectedReturnController =
-      TextEditingController(text: '7');
-  final TextEditingController targetAgeController =
-      TextEditingController(text: '45');
+  late final TextEditingController currentAgeController;
+  late final TextEditingController currentInvestmentsController;
+  late final TextEditingController monthlyContributionController;
+  late final TextEditingController expectedReturnController;
+  late final TextEditingController targetAgeController;
+
+  @override
+  void initState() {
+    super.initState();
+    currentAgeController =
+        TextEditingController(text: widget.state.whatIfCurrentAge);
+    currentInvestmentsController =
+        TextEditingController(text: widget.state.whatIfCurrentInvestments);
+    monthlyContributionController =
+        TextEditingController(text: widget.state.whatIfMonthlyContribution);
+    expectedReturnController =
+        TextEditingController(text: widget.state.whatIfExpectedReturn);
+    targetAgeController =
+        TextEditingController(text: widget.state.whatIfTargetAge);
+  }
 
   @override
   void dispose() {
@@ -67,100 +80,127 @@ class _WhatIfScreenState extends State<WhatIfScreen> {
       expectedAnnualReturn: expectedAnnualReturn,
     );
 
+    final inputPanel = AnimatedCardEntrance(
+      child: Card(
+        color: AppColors.cardBlue,
+        elevation: 6,
+        shadowColor: Colors.black38,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+          child: Column(
+            children: [
+              WhatIfInput(
+                label: 'Current Age',
+                controller: currentAgeController,
+                onChanged: _onInputChanged,
+              ),
+              WhatIfInput(
+                label: 'Current Investments',
+                controller: currentInvestmentsController,
+                onChanged: _onInputChanged,
+              ),
+              WhatIfInput(
+                label: 'Monthly Contribution',
+                controller: monthlyContributionController,
+                onChanged: _onInputChanged,
+              ),
+              WhatIfInput(
+                label: 'Expected Annual Return',
+                controller: expectedReturnController,
+                onChanged: _onInputChanged,
+              ),
+              WhatIfInput(
+                label: 'Target Retirement Age',
+                controller: targetAgeController,
+                onChanged: _onInputChanged,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    final resultCards = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InfoCard(
+          title: 'Projected Portfolio Value',
+          value: formatMoney(projectedValue),
+          animationDelay: 90,
+          width: double.infinity,
+        ),
+        const SizedBox(height: 20),
+        InfoCard(
+          title: 'Millionaire Age',
+          value: '$millionaireAge',
+          animationDelay: 180,
+          width: double.infinity,
+        ),
+        const SizedBox(height: 20),
+        InfoCard(
+          title: 'Years Until Financial Freedom',
+          value: '$freedomYears',
+          animationDelay: 270,
+          width: double.infinity,
+        ),
+      ],
+    );
+
     return Scaffold(
       backgroundColor: AppColors.backgroundBlue,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
-          child: Center(
-            child: Column(
-              children: [
-                const SizedBox(height: 20),
-                const Icon(
-                  Icons.auto_graph,
-                  color: AppColors.accentYellow,
-                  size: 56,
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'What If',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.accentYellow,
-                    fontSize: 34,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                AnimatedCardEntrance(
-                  child: SizedBox(
-                    width: 310,
-                    child: Card(
-                      color: AppColors.cardBlue,
-                      elevation: 6,
-                      shadowColor: Colors.black38,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(22),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth >= 850;
+              final contentWidth = constraints.maxWidth > 1200
+                  ? 1200.0
+                  : constraints.maxWidth;
+
+              return Center(
+                child: SizedBox(
+                  width: contentWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 20),
+                      const Icon(
+                        Icons.auto_graph,
+                        color: AppColors.accentYellow,
+                        size: 56,
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 22,
+                      const SizedBox(height: 12),
+                      const Text(
+                        'What If',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.accentYellow,
+                          fontSize: 34,
+                          fontWeight: FontWeight.bold,
                         ),
-                        child: Column(
+                      ),
+                      const SizedBox(height: 20),
+                      if (isWide)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            WhatIfInput(
-                              label: 'Current Age',
-                              controller: currentAgeController,
-                              onChanged: refreshCalculations,
-                            ),
-                            WhatIfInput(
-                              label: 'Current Investments',
-                              controller: currentInvestmentsController,
-                              onChanged: refreshCalculations,
-                            ),
-                            WhatIfInput(
-                              label: 'Monthly Contribution',
-                              controller: monthlyContributionController,
-                              onChanged: refreshCalculations,
-                            ),
-                            WhatIfInput(
-                              label: 'Expected Annual Return',
-                              controller: expectedReturnController,
-                              onChanged: refreshCalculations,
-                            ),
-                            WhatIfInput(
-                              label: 'Target Retirement Age',
-                              controller: targetAgeController,
-                              onChanged: refreshCalculations,
-                            ),
+                            Expanded(child: inputPanel),
+                            const SizedBox(width: 20),
+                            Expanded(child: resultCards),
                           ],
-                        ),
-                      ),
-                    ),
+                        )
+                      else ...[
+                        inputPanel,
+                        const SizedBox(height: 20),
+                        resultCards,
+                      ],
+                      const SizedBox(height: 24),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 20),
-                InfoCard(
-                  title: 'Projected Portfolio Value',
-                  value: formatMoney(projectedValue),
-                  animationDelay: 90,
-                ),
-                const SizedBox(height: 20),
-                InfoCard(
-                  title: 'Millionaire Age',
-                  value: '$millionaireAge',
-                  animationDelay: 180,
-                ),
-                const SizedBox(height: 20),
-                InfoCard(
-                  title: 'Years Until Financial Freedom',
-                  value: '$freedomYears',
-                  animationDelay: 270,
-                ),
-                const SizedBox(height: 24),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),
@@ -169,6 +209,17 @@ class _WhatIfScreenState extends State<WhatIfScreen> {
 
   void refreshCalculations(String value) {
     setState(() {});
+  }
+
+  void _onInputChanged(String value) {
+    widget.state.updateWhatIfInputs(
+      currentAge: currentAgeController.text,
+      currentInvestments: currentInvestmentsController.text,
+      monthlyContribution: monthlyContributionController.text,
+      expectedReturn: expectedReturnController.text,
+      targetAge: targetAgeController.text,
+    );
+    refreshCalculations(value);
   }
 
   String formatMoney(double amount) {

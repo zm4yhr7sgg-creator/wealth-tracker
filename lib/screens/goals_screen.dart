@@ -1,14 +1,25 @@
 import 'package:flutter/material.dart';
 
+import '../models/net_worth_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_card_entrance.dart';
+import '../widgets/net_worth_card.dart';
 
 class GoalsScreen extends StatelessWidget {
-  const GoalsScreen({super.key});
+  final NetWorthState state;
+  final VoidCallback onEditGoal;
+
+  const GoalsScreen({
+    super.key,
+    required this.state,
+    required this.onEditGoal,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AnimatedBuilder(
+      animation: state,
+      builder: (context, _) => Scaffold(
       backgroundColor: AppColors.backgroundBlue,
       body: SafeArea(
         child: SingleChildScrollView(
@@ -51,50 +62,53 @@ class GoalsScreen extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            const GoalDetail(
+                            GoalDetail(
                               label: 'Goal Name',
-                              value: 'Millionaire by Age 45',
+                              value:
+                                  'Millionaire by Age ${state.targetMillionaireAge}',
                             ),
                             const SizedBox(height: 20),
-                            const GoalDetail(
-                              label: 'Target Amount',
-                              value: '\$1,000,000',
+                            GoalDetail(
+                              label: 'Financial Goal Amount',
+                              value: formatCurrency(
+                                NetWorthState.financialGoalAmount,
+                              ),
                             ),
                             const SizedBox(height: 20),
-                            const GoalDetail(
-                              label: 'Current Progress',
-                              value: '\$25,000',
+                            GoalDetail(
+                              label: 'Current Net Worth',
+                              value: formatCurrency(state.currentNetWorth),
                             ),
                             const SizedBox(height: 20),
+                            Text(
+                              '${state.goalProgressPercentage.toStringAsFixed(1)}% complete',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(20),
-                              child: const LinearProgressIndicator(
-                                value: 0.025,
+                              child: LinearProgressIndicator(
+                                value: state.goalProgressFraction,
                                 minHeight: 14,
                                 backgroundColor: AppColors.progressTrackBlue,
-                                valueColor: AlwaysStoppedAnimation<Color>(
+                                valueColor: const AlwaysStoppedAnimation<Color>(
                                   AppColors.accentYellow,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            const Text(
-                              '2.5% complete',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
                             const SizedBox(height: 20),
-                            const GoalDetail(
+                            GoalDetail(
                               label: 'Projected Completion Date',
-                              value: 'Age 45',
+                              value: 'Age ${state.targetMillionaireAge}',
                             ),
                             const SizedBox(height: 24),
                             ElevatedButton(
-                              onPressed: () {},
+                              onPressed: onEditGoal,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.accentYellow,
                                 foregroundColor: AppColors.cardBlue,
@@ -125,6 +139,7 @@ class GoalsScreen extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

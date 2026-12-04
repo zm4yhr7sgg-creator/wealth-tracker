@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/net_worth_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/goal_card.dart';
 import '../widgets/millionaire_age_card.dart';
@@ -8,7 +9,18 @@ import '../widgets/progress_card.dart';
 import '../widgets/wealth_score_card.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final NetWorthState netWorthState;
+  final VoidCallback onOpenCalculator;
+  final VoidCallback onOpenWealthScore;
+  final VoidCallback onOpenFinancialFreedom;
+
+  const HomeScreen({
+    super.key,
+    required this.netWorthState,
+    required this.onOpenCalculator,
+    required this.onOpenWealthScore,
+    required this.onOpenFinancialFreedom,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,15 +41,24 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const WealthScoreCard(),
+                WealthScoreCard(
+                  state: netWorthState,
+                  onTap: onOpenWealthScore,
+                ),
                 const SizedBox(height: 20),
-                const NetWorthCard(),
+                NetWorthCard(
+                  state: netWorthState,
+                  onTap: onOpenCalculator,
+                ),
                 const SizedBox(height: 20),
-                const ProgressCard(),
+                ProgressCard(
+                  state: netWorthState,
+                  onTap: onOpenFinancialFreedom,
+                ),
                 const SizedBox(height: 24),
                 const GoalCard(),
                 const SizedBox(height: 30),
-                const MillionaireAgeCard(),
+                MillionaireAgeCard(state: netWorthState),
               ],
             ),
           ),
